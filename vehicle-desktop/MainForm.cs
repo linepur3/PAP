@@ -24,6 +24,21 @@ public partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
+        this.Load += MainForm_Load;
+        btnRefresh.Click += btnRefresh_Click;
+    }
+
+    private async void MainForm_Load(object sender, EventArgs e)
+    {
+        if (cmbStatus.Items.Count > 0) cmbStatus.SelectedIndex = 0;
+
+        await LoadVehiclesAsync();
+    }
+
+    private async void btnRefresh_Click(object sender, EventArgs e)
+    {
+        await LoadVehiclesAsync();
+        MessageBox.Show("Berhasil di refresh");
     }
 
     private async Task LoadVehiclesAsync()
@@ -73,13 +88,6 @@ public partial class MainForm : Form
             btnRefresh.Enabled = true;
             btnRefresh.Text = "Refresh Data";
         }
-    }
-
-    private async void MainForm_Load(object sender, EventArgs e)
-    {
-        if (cmbStatus.Items.Count > 0) cmbStatus.SelectedIndex = 0;
-
-        await LoadVehiclesAsync();
     }
 
     private async void dgvVehicles_CellClick(object sender, DataGridViewCellEventArgs e)
